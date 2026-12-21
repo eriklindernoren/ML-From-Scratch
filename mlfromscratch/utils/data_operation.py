@@ -42,7 +42,14 @@ def euclidean_distance(x1, x2):
     distance = 0
     # Squared distance between each coordinate
     for i in range(len(x1)):
-        distance += pow((x1[i] - x2[i]), 2)
+        # Promote fixed-width integers before subtracting and squaring.
+        a, b = x1[i], x2[i]
+        if isinstance(a, np.integer):
+            a = int(a)
+        if isinstance(b, np.integer):
+            b = int(b)
+        difference = a - b
+        distance += difference ** 2
     return math.sqrt(distance)
 
 
@@ -73,3 +80,4 @@ def calculate_correlation_matrix(X, Y=None):
     correlation_matrix = np.divide(covariance, std_dev_X.dot(std_dev_y.T))
 
     return np.array(correlation_matrix, dtype=float)
+
